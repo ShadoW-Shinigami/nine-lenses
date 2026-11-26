@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CaseNav from '../../../components/CaseNav.astro';
-import { SECTIONS, lensById, type SectionId } from '../../../data/course';
+import { SECTIONS, SECTION_ORDER, lensById, isExtraSection, sectionBadge } from '../../../data/course';
 import { getCasePages, pageUrl, url, isSubPage, parentId, readingMinutes } from '../../../lib/site';
 
 export async function getStaticPaths() {
@@ -15,9 +15,10 @@ const d = c.data;
 const pages = await getCasePages(c.id);
 const tops = pages.filter((p) => !isSubPage(p));
 const kidsOf = (id: string) => pages.filter((p) => isSubPage(p) && parentId(p) === id);
-// A to F follow the outline; G is the student's own section; P (philosophy zone) and X (study tools) are extras.
-const order: SectionId[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'P', 'X'];
-const badge = (sec: SectionId) => (sec === 'X' ? '+' : sec === 'P' ? 'Φ' : sec);
+// A to F follow the outline; G is the student's own section; P (philosophy zone), T (theory deep
+// dives) and X (study tools) are extras.
+const order = SECTION_ORDER;
+const badge = sectionBadge;
 const totalMin = pages.reduce((n, p) => n + readingMinutes(p.body), 0);
 const startPage = tops[0];
 ---
@@ -77,7 +78,7 @@ const startPage = tops[0];
             if (!items.length) return null;
             return (
               <section class="route-sec">
-                <h3><span class:list={['sec-badge', { 'sec-badge--x': sec === 'X', 'sec-badge--p': sec === 'P' }]} aria-hidden="true">{badge(sec)}</span> {SECTIONS[sec].title}{sec === 'P' && <span class="muted route-sec__extra">extra, not part of the outline</span>}</h3>
+                <h3><span class:list={['sec-badge', { 'sec-badge--x': sec === 'X', 'sec-badge--p': sec === 'P', 'sec-badge--t': sec === 'T' }]} aria-hidden="true">{badge(sec)}</span> {SECTIONS[sec].title}{isExtraSection(sec) && <span class="muted route-sec__extra">extra, not part of the outline</span>}</h3>
                 <ol class="route">
                   {items.map((p) => {
                     const kids = kidsOf(p.id);
@@ -90,7 +91,7 @@ const startPage = tops[0];
                         {kids.length > 0 && (
                           <ul class="chips">
                             {kids.map((k) => {
-                              const lens = k.data.lens ? lensById(k.data.lens) : undefined;
+                              const lens = lensById(k.data.lens ?? k.data.theoryLens ?? '');
                               return (
                                 <li><a href={pageUrl(k)}>{lens && <span class="lens-dot" style={`background:${lens.color}`} aria-hidden="true" />}{k.data.nav}</a></li>
                               );

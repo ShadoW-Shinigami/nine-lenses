@@ -1,0 +1,65 @@
+---
+// Site-wide index of the theory deep dives: every theory, grouped by lens, with each case that
+// explores it. The same theory id in several cases is the point: each case is a new angle on it.
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LENSES, FITS } from '../../data/course';
+import { pageUrl, url, caseIdOf } from '../../lib/site';
+
+const theoryPages = (await getCollection('pages', (p) => Boolean(p.data.theory))).sort((a, b) => a.data.order - b.data.order);
+const caseTitles = new Map<string, string>();
+for (const p of theoryPages) {
+  const id = caseIdOf(p);
+  if (!caseTitles.has(id)) caseTitles.set(id, (await getEntry('cases', id))?.data.title ?? id);
+}
+const byLens = LENSES.map((l) => {
+  const pages = theoryPages.filter((p) => p.data.theoryLens === l.id);
+  const ids = [...new Set(pages.map((p) => p.data.theory as string))];
+  return { lens: l, theories: ids.map((id) => ({ id, name: pages.find((p) => p.data.theory === id)!.data.nav, uses: pages.filter((p) => p.data.theory === id) })) };
+}).filter((g) => g.theories.length > 0);
+---
+<BaseLayout title="Theory index" current="lenses" description="Every theory explored in depth on the site, grouped by lens, with the cases that apply it.">
+  <main id="main" class="page theories">
+    <header>
+      <p class="page-head__where"><a href={url('lenses/')}>The nine lenses</a></p>
+      <h1>Theory index</h1>
+      <p class="lede">Each lens is a family of theories. The theory deep dives in each case guide explain one theory at a time and then bring it to that study. The same theory often comes back in several cases. Reading it again from a new angle is a good way to learn it properly.</p>
+      <p class="muted">The tag beside each case says how far the theory reaches into that study. {Object.values(FITS).map((f, i) => (<>{i > 0 && ' '}<strong>{f.name}:</strong> {f.explain}</>))}</p>
+    </header>
+
+    {byLens.length === 0 && <p>No theory deep dives have been published yet.</p>}
+    <div class="theory-groups">
+      {byLens.map((g) => (
+        <section class="theory-group" id={g.lens.id} style={`--lens:${g.lens.color};--lens-tint:${g.lens.tint}`}>
+          <h2><span class="lens-dot" aria-hidden="true" style={`background:${g.lens.color}`} />{g.lens.name}</h2>
+          <ul>
+            {g.theories.map((t) => (
+              <li>
+                <strong>{t.name}</strong>
+                <span class="uses">
+                  {t.uses.map((u) => (
+                    <a href={pageUrl(u)}>{caseTitles.get(caseIdOf(u))}{u.data.fit && <em class={`fit-chip fit-chip--${u.data.fit}`}>{FITS[u.data.fit].name}</em>}</a>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .theories { padding-top: 2.5rem; max-width: 980px; }
+  .theories header { max-width: 70ch; margin-bottom: 2rem; }
+  .theories header .muted { font-size: 0.95rem; }
+  .theory-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 1rem; }
+  .theory-group { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--lens); border-radius: var(--radius); padding: 1.1rem 1.2rem 0.6rem; scroll-margin-top: 5rem; }
+  .theory-group h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; font-size: 1.35rem; }
+  .theory-group ul { list-style: none; padding: 0; margin: 0; }
+  .theory-group li { padding: 0.6rem 0; border-top: 1px solid var(--line-soft); margin: 0; }
+  .theory-group li strong { display: block; margin-bottom: 0.3rem; }
+  .uses { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.95rem; }
+  .uses a { display: inline-flex; align-items: center; gap: 0.4rem; }
+</style>

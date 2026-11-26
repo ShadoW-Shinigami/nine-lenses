@@ -1,15 +1,19 @@
 ---
-// Lists the pages under a hub (the nine lens pages, the seven stakeholder pages or the five philosophy pages).
+// Lists the pages directly under a hub: the nine lens pages, the seven stakeholder pages, the
+// philosophy pages, or in the theory zone the lens groups and the theories inside one lens group.
+// `parent` is the hub's path inside the case, for example "lenses" or "theories/cognitive".
 import { getCollection } from 'astro:content';
-import { lensById, PHILOSOPHY_COLOR, PHILOSOPHY_TINT } from '../data/course';
+import { lensById, FITS, PHILOSOPHY_COLOR, PHILOSOPHY_TINT } from '../data/course';
 import { pageUrl } from '../lib/site';
 
-interface Props { caseId: string; parent: 'lenses' | 'stakeholders' | 'philosophy' }
+interface Props { caseId: string; parent: string }
 const { caseId, parent } = Astro.props;
 const prefix = `${caseId}/${parent}/`;
-const items = (await getCollection('pages', (p) => p.id.startsWith(prefix))).sort((a, b) => a.data.order - b.data.order);
+const items = (await getCollection('pages', (p) => p.id.startsWith(prefix) && !p.id.slice(prefix.length).includes('/')))
+  .sort((a, b) => a.data.order - b.data.order);
+const lensOf = (p: (typeof items)[number]) => lensById(p.data.lens ?? p.data.theoryLens ?? '');
 const styleFor = (p: (typeof items)[number]) => {
-  const lens = p.data.lens ? lensById(p.data.lens) : undefined;
+  const lens = lensOf(p);
   if (lens) return `--lens:${lens.color};--lens-tint:${lens.tint}`;
   if (p.data.philosophy) return `--lens:${PHILOSOPHY_COLOR};--lens-tint:${PHILOSOPHY_TINT}`;
   return undefined;
@@ -17,11 +21,13 @@ const styleFor = (p: (typeof items)[number]) => {
 ---
 <ul class="subgrid">
   {items.map((p) => {
-    const lens = p.data.lens ? lensById(p.data.lens) : undefined;
+    const lens = lensOf(p);
+    const fit = p.data.fit ? FITS[p.data.fit] : undefined;
     return (
       <li style={styleFor(p)}>
         <a href={pageUrl(p)}>
           <strong>{lens && <span class="lens-dot" style={`background:${lens.color}`} aria-hidden="true" />}{p.data.nav}</strong>
+          {fit && <em class={`fit-chip fit-chip--${p.data.fit}`}>{fit.name}</em>}
           <span>{p.data.summary}</span>
         </a>
       </li>
@@ -36,4 +42,5 @@ const styleFor = (p: (typeof items)[number]) => {
   .subgrid a:hover { border-color: var(--lens, var(--petrol)); }
   .subgrid strong { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-head); font-size: 1.1rem; margin-bottom: 0.3rem; }
   .subgrid span:not(.lens-dot) { display: block; font-size: 0.93rem; color: var(--ink-soft); line-height: 1.45; }
+  .subgrid .fit-chip { margin: 0 0 0.4rem; }
 </style>

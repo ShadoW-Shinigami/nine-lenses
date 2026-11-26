@@ -2,8 +2,9 @@
 import BaseLayout from './BaseLayout.astro';
 import CaseNav from '../components/CaseNav.astro';
 import Pager from '../components/Pager.astro';
-import { SECTIONS, LENSES, STAKEHOLDERS, PHILOSOPHIES, PHILOSOPHY_COLOR, PHILOSOPHY_TINT, lensById, philosophyById } from '../data/course';
-import { pageUrl, readingMinutes, type PageEntry, type CaseEntry } from '../lib/site';
+import { getCollection, getEntry } from 'astro:content';
+import { SECTIONS, LENSES, STAKEHOLDERS, PHILOSOPHIES, PHILOSOPHY_COLOR, PHILOSOPHY_TINT, FITS, lensById, philosophyById, isExtraSection, sectionBadge } from '../data/course';
+import { pageUrl, readingMinutes, parentId, caseIdOf, type PageEntry, type CaseEntry } from '../lib/site';
 
 interface Props { entry: PageEntry; caseData: CaseEntry; pages: PageEntry[] }
 const { entry, caseData, pages } = Astro.props;
@@ -12,17 +13,28 @@ const prev = pages[i - 1];
 const next = pages[i + 1];
 const sec = SECTIONS[entry.data.section];
 const lens = entry.data.lens ? lensById(entry.data.lens) : undefined;
+// Theory deep dives: lens group pages carry `theoryLens`; theory pages also carry `theory` and `fit`.
+const tLens = entry.data.theoryLens ? lensById(entry.data.theoryLens) : undefined;
+const isTheory = Boolean(entry.data.theory);
+const fit = entry.data.fit ? FITS[entry.data.fit] : undefined;
+const siblings = isTheory ? pages.filter((p) => p.data.theory && parentId(p) === parentId(entry)) : [];
+const lensGroups = tLens && !isTheory ? pages.filter((p) => p.data.theoryLens && !p.data.theory) : [];
+const sameTheory = isTheory
+  ? (await getCollection('pages', (p) => p.data.theory === entry.data.theory && caseIdOf(p) !== caseIdOf(entry)))
+  : [];
+const otherCases = await Promise.all(sameTheory.map(async (p) => ({ page: p, title: (await getEntry('cases', caseIdOf(p)))?.data.title ?? caseIdOf(p) })));
 const phil = entry.data.philosophy ? philosophyById(entry.data.philosophy) : undefined;
 const minutes = readingMinutes(entry.body);
 const lensPages = pages.filter((p) => p.data.lens);
 const stakePages = pages.filter((p) => p.data.stakeholder);
 const philPages = pages.filter((p) => p.data.philosophy);
-const style = lens
-  ? `--lens:${lens.color};--lens-tint:${lens.tint}`
+const colourLens = lens ?? tLens;
+const style = colourLens
+  ? `--lens:${colourLens.color};--lens-tint:${colourLens.tint}`
   : phil ? `--lens:${PHILOSOPHY_COLOR};--lens-tint:${PHILOSOPHY_TINT}` : undefined;
 const section = entry.data.section;
-const where = section === 'X' ? sec.title : section === 'P' ? `${sec.title} (extra to the outline)` : `Section ${section}: ${sec.title}`;
-const badge = section === 'X' ? '+' : section === 'P' ? 'Φ' : section;
+const where = section === 'X' ? sec.title : isExtraSection(section) ? `${sec.title} (extra to the outline)` : `Section ${section}: ${sec.title}`;
+const badge = sectionBadge(section);
 ---
 <BaseLayout title={`${entry.data.title} (${caseData.data.title})`} description={entry.data.summary} current="cases" image={caseData.data.image}>
   <div class="reader">
@@ -33,13 +45,21 @@ const badge = section === 'X' ? '+' : section === 'P' ? 'Φ' : section;
         <CaseNav caseData={caseData} pages={pages} currentId={entry.id} />
       </details>
       <article class="reader__article" style={style}>
-        <header class:list={['page-head', { 'lens-head': lens || phil }]}>
+        <header class:list={['page-head', { 'lens-head': lens || phil || tLens }]}>
           <p class="page-head__where">
-            <span class:list={['sec-badge', { 'sec-badge--x': section === 'X', 'sec-badge--p': section === 'P' }]} aria-hidden="true">{badge}</span>
+            <span class:list={['sec-badge', { 'sec-badge--x': section === 'X', 'sec-badge--p': section === 'P', 'sec-badge--t': section === 'T' }]} aria-hidden="true">{badge}</span>
             <span>{where}</span>
           </p>
           <h1>{entry.data.title}</h1>
           {lens && <p class="lens-head__q">{lens.question}</p>}
+          {tLens && !isTheory && <p class="lens-head__q">{tLens.question}</p>}
+          {tLens && isTheory && (
+            <p class="fit-line">
+              <span>{tLens.name} lens</span>
+              {fit && <em class={`fit-chip fit-chip--${entry.data.fit}`}>{fit.name}</em>}
+              {fit && <span>{fit.explain}</span>}
+            </p>
+          )}
           {phil && <p class="lens-head__q">{phil.question}</p>}
           <p class="page-head__meta">About {minutes} minutes to read</p>
         </header>
@@ -77,6 +97,35 @@ const badge = section === 'X' ? '+' : section === 'P' ? 'Φ' : section;
               {PHILOSOPHIES.map((ph) => {
                 const p = philPages.find((x) => x.data.philosophy === ph.id);
                 return p ? (<li><a href={pageUrl(p)} aria-current={p.id === entry.id ? 'page' : undefined}>{ph.name}</a></li>) : null;
+              })}
+            </ul>
+          </nav>
+        )}
+        {isTheory && siblings.length > 1 && (
+          <nav class="lens-switch" aria-label={`Other theories in the ${tLens?.name ?? ''} lens`}>
+            <h2>Other theories in the {tLens?.name.toLowerCase()} lens</h2>
+            <ul>
+              {siblings.map((p) => (<li><a href={pageUrl(p)} aria-current={p.id === entry.id ? 'page' : undefined}>{p.data.nav}</a></li>))}
+            </ul>
+          </nav>
+        )}
+        {isTheory && otherCases.length > 0 && (
+          <nav class="lens-switch" aria-label="This theory in other cases">
+            <h2>The same theory, seen from another case</h2>
+            <ul>
+              {otherCases.map((o) => (<li><a href={pageUrl(o.page)}>{o.title}</a></li>))}
+            </ul>
+          </nav>
+        )}
+        {lensGroups.length > 0 && (
+          <nav class="lens-switch" aria-label="Theories of other lenses">
+            <h2>Theories of another lens</h2>
+            <ul>
+              {LENSES.map((l) => {
+                const p = lensGroups.find((x) => x.data.theoryLens === l.id);
+                return p ? (
+                  <li><a href={pageUrl(p)} aria-current={p.id === entry.id ? 'page' : undefined}><span class="lens-dot" style={`background:${l.color}`} aria-hidden="true" />{l.name}</a></li>
+                ) : null;
               })}
             </ul>
           </nav>

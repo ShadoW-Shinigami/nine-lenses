@@ -1,24 +1,26 @@
 ---
-import { SECTIONS, lensById, PHILOSOPHY_COLOR, type SectionId } from '../data/course';
-import { pageUrl, isSubPage, parentId, url, type PageEntry, type CaseEntry } from '../lib/site';
+import { SECTIONS, SECTION_ORDER, lensById, PHILOSOPHY_COLOR, isExtraSection, sectionBadge } from '../data/course';
+import { pageUrl, isSubPage, parentId, isWithin, url, type PageEntry, type CaseEntry } from '../lib/site';
 
 interface Props { caseData: CaseEntry; pages: PageEntry[]; currentId?: string }
 const { caseData, pages, currentId } = Astro.props;
 
-// A to F follow the outline. G is the student's own section (no pages). P (philosophy zone) and
-// X (study tools) are extras shown after it.
-const order: SectionId[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'P', 'X'];
+// A to F follow the outline. G is the student's own section (no pages). P (philosophy zone),
+// T (theory deep dives) and X (study tools) are extras shown after it.
 const tops = pages.filter((p) => !isSubPage(p));
 const childrenOf = (id: string) => pages.filter((p) => isSubPage(p) && parentId(p) === id);
-const currentParent = currentId && currentId.split('/').length > 2 ? currentId.split('/').slice(0, 2).join('/') : currentId;
-const badge = (sec: SectionId) => (sec === 'X' ? '+' : sec === 'P' ? 'Φ' : sec);
+const dotFor = (k: PageEntry) => {
+  const lens = lensById(k.data.lens ?? k.data.theoryLens ?? '');
+  return lens ? lens.color : k.data.philosophy ? PHILOSOPHY_COLOR : undefined;
+};
+const badgeClass = (sec: string) => ['sec-badge', { 'sec-badge--x': sec === 'X', 'sec-badge--p': sec === 'P', 'sec-badge--t': sec === 'T' }];
 ---
 <nav class="case-nav" aria-label={`Contents of ${caseData.data.title}`}>
   <a class="case-nav__case" href={url(`cases/${caseData.id}/`)} aria-current={currentId === undefined ? 'page' : undefined}>
     <strong>{caseData.data.title}</strong>
     <span>Guide overview</span>
   </a>
-  {order.map((sec) => {
+  {SECTION_ORDER.map((sec) => {
     if (sec === 'G') {
       return (
         <div class="case-nav__group">
@@ -34,27 +36,34 @@ const badge = (sec: SectionId) => (sec === 'X' ? '+' : sec === 'P' ? 'Φ' : sec)
     return (
       <div class="case-nav__group">
         <p class="case-nav__group-title">
-          <span class:list={['sec-badge', { 'sec-badge--x': sec === 'X', 'sec-badge--p': sec === 'P' }]} aria-hidden="true">{badge(sec)}</span>
-          {sec === 'P' ? `${SECTIONS.P.title} (extra)` : SECTIONS[sec].title}
+          <span class:list={badgeClass(sec)} aria-hidden="true">{sectionBadge(sec)}</span>
+          {isExtraSection(sec) ? `${SECTIONS[sec].title} (extra)` : SECTIONS[sec].title}
         </p>
         <ol>
           {items.map((p) => {
             const kids = childrenOf(p.id);
-            const openKids = kids.length > 0 && currentParent === p.id;
+            const openKids = kids.length > 0 && isWithin(currentId, p.id);
             return (
               <li>
                 <a href={pageUrl(p)} aria-current={currentId === p.id ? 'page' : undefined}>{p.data.nav}</a>
                 {openKids && (
                   <ol class="sub">
                     {kids.map((k) => {
-                      const lens = k.data.lens ? lensById(k.data.lens) : undefined;
-                      const dot = lens ? lens.color : k.data.philosophy ? PHILOSOPHY_COLOR : undefined;
+                      const dot = dotFor(k);
+                      const grandkids = childrenOf(k.id);
                       return (
                         <li>
                           <a href={pageUrl(k)} aria-current={currentId === k.id ? 'page' : undefined}>
                             {dot && <span class="dot" style={`background:${dot}`} aria-hidden="true" />}
                             {k.data.nav}
                           </a>
+                          {grandkids.length > 0 && isWithin(currentId, k.id) && (
+                            <ol class="sub sub--deep">
+                              {grandkids.map((g) => (
+                                <li><a href={pageUrl(g)} aria-current={currentId === g.id ? 'page' : undefined}>{g.data.nav}</a></li>
+                              ))}
+                            </ol>
+                          )}
                         </li>
                       );
                     })}

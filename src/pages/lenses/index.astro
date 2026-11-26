@@ -3,9 +3,11 @@ import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LensRosette from '../../components/LensRosette.astro';
 import { LENSES, LENS_PRIMER } from '../../data/course';
-import { pageUrl } from '../../lib/site';
+import { pageUrl, url } from '../../lib/site';
 
 const lensPages = await getCollection('pages', (p) => Boolean(p.data.lens));
+const theoryPages = await getCollection('pages', (p) => Boolean(p.data.theory));
+const theoryCount = (lens: string) => new Set(theoryPages.filter((p) => p.data.theoryLens === lens).map((p) => p.data.theory)).size;
 const caseTitles = new Map<string, string>();
 for (const p of lensPages) {
   const id = p.id.split('/')[0];
@@ -38,6 +40,9 @@ for (const p of lensPages) {
               <div><dt>Typical methods</dt><dd>{p.methods}</dd></div>
               <div><dt>Watch out for</dt><dd>{p.watch}</dd></div>
             </dl>
+            {theoryCount(l.id) > 0 && (
+              <p class="lens-card__uses"><a href={url(`theories/#${l.id}`)}>{theoryCount(l.id)} {theoryCount(l.id) === 1 ? 'theory' : 'theories'} of this lens explored in depth</a></p>
+            )}
             {uses.length > 0 && (
               <p class="lens-card__uses">Applied in: {uses.map((u, i) => (<>{i > 0 && ', '}<a href={pageUrl(u)}>{caseTitles.get(u.id.split('/')[0])}</a></>))}</p>
             )}

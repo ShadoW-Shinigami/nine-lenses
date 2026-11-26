@@ -1,7 +1,14 @@
 // Scaffold the standard set of pages for a new case guide.
-// Usage: node .claude/skills/case-guide/scripts/new-case.mjs <slug> [--philosophy | --philosophy-only]
+// Usage: node .claude/skills/case-guide/scripts/new-case.mjs <slug> [--philosophy | --philosophy-only] [--theories <plan.json>]
 //   --philosophy      also scaffold the optional philosophy zone (section P)
 //   --philosophy-only add the philosophy zone to a case that already exists
+//   --theories <plan.json>  add the theory deep dives (section T) to a case that already exists.
+//                     plan.json maps lens ids to theory lists, in teaching order:
+//                     { "cognitive": [{ "id": "attribution-theory", "nav": "Attribution theory", "fit": "strong" }], ... }
+//                     Theory ids are shared across cases (they drive cross-case links), so reuse
+//                     an existing id when the same theory already appears in another case.
+//                     Existing files are never overwritten, so the command can be re-run after
+//                     adding theories to the plan.
 // Creates src/content/cases/<slug>/ with every page from references/page-plan.md,
 // each with frontmatter and the required headings, and adds a draft entry to src/data/cases.json.
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
@@ -9,6 +16,11 @@ import { join, dirname } from 'node:path';
 
 const slug = process.argv[2];
 const flags = process.argv.slice(3);
+const theoriesAt = flags.indexOf('--theories');
+if (theoriesAt !== -1) {
+  await scaffoldTheories(flags[theoriesAt + 1]);
+  process.exit(0);
+}
 const withPhilosophy = flags.includes('--philosophy') || flags.includes('--philosophy-only');
 const philosophyOnly = flags.includes('--philosophy-only');
 if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
@@ -32,8 +44,8 @@ const roleNames = ['Participant', 'Parent', 'Teacher', 'Clinician', 'Researcher'
 const philosophies = ['aristotle', 'kant', 'rand', 'pragmatism', 'existentialism'];
 const philosophyNames = ['Aristotle', 'Kant', 'Ayn Rand', 'Pragmatism', 'Existentialism'];
 
-const page = (fm, body) => `---\n${Object.entries(fm).map(([k, v]) => `${k}: ${v}`).join('\n')}\n---\n\n${body.trim()}\n`;
-const todo = (headings) => headings.map((h) => `## ${h}\n\nTODO\n`).join('\n');
+function page(fm, body) { return `---\n${Object.entries(fm).map(([k, v]) => `${k}: ${v}`).join('\n')}\n---\n\n${body.trim()}\n`; }
+function todo(headings) { return headings.map((h) => `## ${h}\n\nTODO\n`).join('\n'); }
 
 const lensHeadings = ['The lens in brief', 'How this lens reads the study', 'What this lens values in the study', 'What it would question', 'Evidence from this tradition', 'A study this lens would design'];
 const roleHeadings = ['What you care about', 'What worries you about the original study', 'Your redesign', 'Why', 'What your redesign gives up'];
@@ -56,8 +68,8 @@ const pages = [
   ['ethics', { title: 'Ethics, then and now', nav: 'Ethics', section: 'E', order: 32 }, todo(ethicsHeadings)],
   ['stakeholders', { title: 'Seven people redesign the study', nav: 'Stakeholder redesign', section: 'F', order: 40 }, `<SubpageGrid caseId="${slug}" parent="stakeholders" />\n\n${todo(['The seven redesigns side by side', 'Choosing your two'])}`],
   ...roles.map((r, i) => [`stakeholders/${r}`, { title: `If you were a ${roleNames[i].toLowerCase()}`, nav: roleNames[i], section: 'F', order: 41 + i, stakeholder: r }, todo(roleHeadings)]),
-  ['practice', { title: 'Practice with real situations', nav: 'Practice questions', section: 'X', order: 60 }, 'TODO'],
-  ['sources', { title: 'Sources and source checks', nav: 'Sources', section: 'X', order: 61 }, todo(['How this guide was checked', "Corrections to Hock's account", 'The original study', 'Later research'])],
+  ['practice', { title: 'Practice with real situations', nav: 'Practice questions', section: 'X', order: 90 }, 'TODO'],
+  ['sources', { title: 'Sources and source checks', nav: 'Sources', section: 'X', order: 91 }, todo(['How this guide was checked', "Corrections to Hock's account", 'The original study', 'Later research'])],
 ];
 
 const philosophyPages = [
@@ -98,3 +110,45 @@ cases.push({
 });
 writeFileSync(casesFile, `${JSON.stringify(cases, null, 2)}\n`);
 console.log(`Created ${toWrite.length} pages in ${dir} and a draft entry in ${casesFile}.`);
+
+// Theory deep dives (section T). Orders: hub 70, lens groups 71 to 79, theories 7x.1 to 7x.9, contest 80.
+async function scaffoldTheories(planPath) {
+  const caseDir = join('src', 'content', 'cases', slug);
+  if (!planPath || !existsSync(planPath)) { console.error('--theories needs the path to a plan.json file.'); process.exit(1); }
+  if (!existsSync(caseDir)) { console.error(`${caseDir} does not exist.`); process.exit(1); }
+  const plan = JSON.parse(readFileSync(planPath, 'utf8'));
+  const lensIds = ['behavioural', 'cognitive', 'psychoanalytic', 'biological', 'developmental', 'humanistic', 'social', 'cultural', 'critical'];
+  const names = ['Behavioural', 'Cognitive', 'Psychoanalytic', 'Biological', 'Developmental', 'Humanistic', 'Social', 'Cultural', 'Critical'];
+  const theoryHeadings = ['The theory in brief', 'The key ideas', 'The classic evidence', 'How this theory reads the study', 'Where it fits badly', 'A study to test it'];
+  const files = [
+    ['theories', { title: 'Theory deep dives', nav: 'Theory deep dives', section: 'T', order: 70 },
+      `${todo(['What this zone is for', 'How to read the fit tags'])}
+<SubpageGrid caseId="${slug}" parent="theories" />
+
+${todo(['Every theory at a glance', 'How to use this zone for revision'])}`],
+    ['theories/contest', { title: 'Which theory explains the result best?', nav: 'The contest', section: 'T', order: 80 },
+      todo(['The result to explain', 'The rival explanations side by side', 'The studies that decided between them', 'Where the contest stands now'])],
+  ];
+  lensIds.forEach((l, i) => {
+    const list = plan[l] ?? [];
+    if (!list.length) return;
+    files.push([`theories/${l}`, { title: `${names[i]} theories`, nav: names[i], section: 'T', order: 71 + i, theoryLens: l },
+      `${todo(['The theories of this lens'])}
+<SubpageGrid caseId="${slug}" parent="theories/${l}" />
+
+${todo(['The theories side by side'])}`]);
+    list.forEach((t, j) => {
+      if (!/^[a-z0-9-]+$/.test(t.id) || !['strong', 'partial', 'stretch'].includes(t.fit)) { console.error(`Bad theory entry in ${l}: ${JSON.stringify(t)}`); process.exit(1); }
+      files.push([`theories/${l}/${t.id}`, { title: t.title ?? t.nav, nav: t.nav, section: 'T', order: Number((71 + i + (j + 1) / 100).toFixed(2)), theoryLens: l, theory: t.id, fit: t.fit }, todo(theoryHeadings)]);
+    });
+  });
+  let made = 0;
+  for (const [path, fm, body] of files) {
+    const file = join(caseDir, `${path}.mdx`);
+    if (existsSync(file)) continue;
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, page({ ...fm, summary: 'TODO one-sentence summary.' }, body));
+    made++;
+  }
+  console.log(`Created ${made} theory zone pages in ${caseDir} (${files.length - made} already existed).`);
+}

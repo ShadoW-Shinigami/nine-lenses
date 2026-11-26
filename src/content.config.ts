@@ -7,12 +7,17 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     nav: z.string(),
-    section: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'P', 'X']),
+    section: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'P', 'T', 'X']),
     order: z.number(),
     summary: z.string(),
     lens: z.string().optional(),
     stakeholder: z.string().optional(),
     philosophy: z.string().optional(),
+    // Theory deep dives: `theoryLens` on lens group pages and theory pages; `theory` (a stable id
+    // shared across cases, used for cross-case links) and `fit` on theory pages.
+    theoryLens: z.string().optional(),
+    theory: z.string().optional(),
+    fit: z.enum(['strong', 'partial', 'stretch']).optional(),
   }),
 });
 

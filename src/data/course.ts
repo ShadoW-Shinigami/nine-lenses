@@ -3,7 +3,7 @@
 // uses eight of them as Section C lenses and adds developmental. The ninth, decolonial,
 // is read in Section D, on each case's Global South and Indian reading page.
 
-export type SectionId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'P' | 'X';
+export type SectionId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'P' | 'T' | 'X';
 
 export const SECTIONS: Record<SectionId, { title: string; short: string; outline: string }> = {
   A: { title: 'Understanding the study', short: 'The study', outline: 'Citation, the study (summary, participants, method, findings) and its importance.' },
@@ -14,6 +14,7 @@ export const SECTIONS: Record<SectionId, { title: string; short: string; outline
   F: { title: 'Stakeholder redesign', short: 'Redesign', outline: 'How different people would redesign the study, and why.' },
   G: { title: 'Learning journey reflection', short: 'Your reflection', outline: 'What challenged you, what changed, what questions remain. You write this part.' },
   P: { title: 'Philosophy zone', short: 'Philosophy', outline: 'Extra to the outline: the core idea of the study read through five philosophical traditions.' },
+  T: { title: 'Theory deep dives', short: 'Theories', outline: 'Extra to the outline: the main theories of each perspective, explained on their own terms and then brought to the study.' },
   X: { title: 'Study tools', short: 'Tools', outline: 'Practice questions and sources.' },
 };
 
@@ -165,3 +166,18 @@ export const PHILOSOPHIES: Philosophy[] = [
 ];
 
 export const philosophyById = (id: string) => PHILOSOPHIES.find((p) => p.id === id);
+
+// Theory deep dives: an optional extra section. Each theory page explains one theory of one
+// lens and then brings it to the study. The fit tag says how far the theory reaches into the study.
+export type FitId = 'strong' | 'partial' | 'stretch';
+
+export const FITS: Record<FitId, { name: string; explain: string }> = {
+  strong: { name: 'Strong fit', explain: 'This theory explains the main result, or competes to explain it.' },
+  partial: { name: 'Partial fit', explain: 'This theory explains one part of the study: a stage of the procedure, one group of people or one feature of the setting.' },
+  stretch: { name: 'Stretch', explain: 'A core theory of this perspective that only touches the study at its edges. The page says where it stops applying.' },
+};
+
+/** Extra sections in display order, with the badge each one uses. */
+export const SECTION_ORDER: SectionId[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'P', 'T', 'X'];
+export const isExtraSection = (s: SectionId) => s === 'P' || s === 'T';
+export const sectionBadge = (s: SectionId) => (s === 'X' ? '+' : s === 'P' ? 'Φ' : s === 'T' ? 'Θ' : s);

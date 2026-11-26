@@ -25,6 +25,9 @@ export function readingMinutes(body = '') {
   return Math.max(2, Math.round(words / 190));
 }
 
-/** Pages that sit under a hub page (lens pages, stakeholder pages). */
+/** Pages that sit under a hub page (lens pages, stakeholder pages, theory pages). */
 export const isSubPage = (page: PageEntry) => page.id.split('/').length > 2;
-export const parentId = (page: PageEntry) => page.id.split('/').slice(0, 2).join('/');
+/** The id of the page directly above this one (theory pages sit two levels down). */
+export const parentId = (page: PageEntry) => page.id.split('/').slice(0, -1).join('/');
+/** True when `id` is the page `ancestor` or sits anywhere below it. */
+export const isWithin = (id: string | undefined, ancestor: string) => id !== undefined && (id === ancestor || id.startsWith(ancestor + '/'));

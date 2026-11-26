@@ -8,12 +8,15 @@ Every case lives in `src/content/cases/<slug>/`, one MDX file per page. The orde
 ---
 title: Full page title, sentence case
 nav: Short label for menus (2 to 4 words)
-section: A | B | C | D | E | F | P | X  # P = philosophy zone (optional), X = study tools
+section: A | B | C | D | E | F | P | T | X  # P = philosophy zone, T = theory deep dives (both optional), X = study tools
 order: 1                                # see bands below
 summary: One sentence, shown on the hub and in search results.
 lens: behavioural                       # lens pages only
 stakeholder: parent                     # stakeholder pages only
 philosophy: aristotle                   # philosophy pages only
+theoryLens: cognitive                   # theory zone lens groups and theory pages only
+theory: attribution-theory              # theory pages only: stable id shared across cases
+fit: strong | partial | stretch         # theory pages only
 ---
 ```
 
@@ -36,8 +39,8 @@ philosophy: aristotle                   # philosophy pages only
 | 32 | `ethics` | E | Ethics, then and now. What the paper reports and does not report (recruitment, consent, deception, distress, observation, right to withdraw, debriefing); the standards of its time, dated; what today's codes require (APA, BPS, ICMR), point by point; commentary for and against, with names; the ethics of how the findings were later used; whether an ethics committee would approve it now and in what form. If a study has no real problem, say so plainly; do not invent one. One Try. |
 | 40 | `stakeholders` | F | Hub: SubpageGrid, a seven-row comparison table, advice on choosing two that disagree, one Try about a conflict between stakeholders. |
 | 41-47 | `stakeholders/<role>` | F | All seven: participant, parent, teacher, clinician, researcher, policymaker, community-leader. |
-| 60 | `practice` | X | Six to ten new situations not used elsewhere, covering several sections. |
-| 61 | `sources` | X | How the guide was checked, the list of Hock corrections with links, full references grouped (original, follow-ups, later research, Indian data and policy). |
+| 90 | `practice` | X | Six to ten new situations not used elsewhere, covering several sections. |
+| 91 | `sources` | X | How the guide was checked, the list of Hock corrections with links, full references grouped (original, follow-ups, later research, Indian data and policy). |
 
 Section G is never written. The hub and contents menu already tell students it is theirs.
 
@@ -61,6 +64,37 @@ Every claim on these pages rests on the texts in `_private/sources/philosophy/` 
 5. **Questions it would put to the researchers.** Bullets.
 6. **Cautions.** Misattributions, contested readings, what not to claim.
 7. **Try.** A specific situation that this tradition reads distinctively.
+
+## Theory deep dives (optional, only when the user asks)
+
+Section `T` is extra to the school outline. It teaches the main theories of each perspective one at a time, using the case as practice ground. The point is breadth and repetition: a student who meets Erikson or attribution theory in several cases, each time from a new angle, learns it properly. So include weaker fits as well as strong ones, and label them honestly. Do not drop a core theory of a lens just because it only touches the study at an edge.
+
+| Order | Slug | Section | What it must do |
+|---|---|---|---|
+| 70 | `theories` | T | Hub: what the zone is for and that it is extra; how it differs from the Section C lens pages (one theory at a time, explained on its own terms first); the three fit tags explained; `<SubpageGrid caseId="<slug>" parent="theories" />`; an "every theory at a glance" table (theory, lens, fit, one-line reading); how to use the zone for revision, with a link to the site-wide theory index (`/theories/`); one Try. |
+| 71-79 | `theories/<lens>` | T | One lens group page per lens, in the usual lens order. Frontmatter `theoryLens: <lens>`. How the theories of this lens relate to each other (history, which grew from which, where they disagree); `<SubpageGrid caseId="<slug>" parent="theories/<lens>" />`; a table of this lens's theories with fit and one-line reading; a link to the Section C lens page. |
+| 7x.01-7x.09 | `theories/<lens>/<theory-id>` | T | Four to seven theory pages per lens, in teaching order (most fundamental first). Frontmatter `theoryLens`, `theory`, `fit`. |
+| 80 | `theories/contest` | T | Only the theories that compete to explain the main result: what each predicts, the studies that decided between them (named, dated, results stated accurately), and where the contest stands now. A comparison table. Stretch theories do not go here. |
+
+Theory ids are shared across cases and drive the "same theory, seen from another case" links and the site-wide theory index (`src/pages/theories/index.astro`). Before choosing an id, check for the theory in other cases (`grep -rh "^theory:" src/content/cases`) and reuse its id. Use plain kebab-case names (`attribution-theory`, `erikson-psychosocial`, `self-determination-theory`).
+
+Fit tags: `strong` (explains or competes to explain the main result), `partial` (explains one stage, one group or one feature), `stretch` (a core theory of the lens that only touches the study at an edge; the page says plainly where it stops applying). Every claim rests on the theory dossiers in `_private/research/<slug>/theories/`, with sources named in the text.
+
+Scaffold with `node .claude/skills/case-guide/scripts/new-case.mjs <slug> --theories <plan.json>`. The plan maps lens ids to theory lists, `{ "cognitive": [{ "id": "attribution-theory", "nav": "Attribution theory", "fit": "strong" }] }`, optionally with a longer `title`. Existing files are never overwritten, so the plan can grow and the command can be re-run.
+
+### Theory page template
+
+Each page stands alone: a student who has read no other theory page, and no other case, can follow it. Write the theory fresh in each case, with the emphasis that this case needs, rather than copying another case's page.
+
+1. **The theory in brief.** Who proposed it, when, and the problem it was trying to solve. Say which lens it belongs to and why.
+2. **The key ideas.** One bolded idea at a time, each term defined in plain words with an everyday example (labelled invented where it is).
+3. **The classic evidence.** Two to four studies that built the theory, described accurately (who, what was done, what was found), including evidence against it. Statistics in Notes.
+4. **How this theory reads the study.** Three to five bolded points, each tied to a specific detail of the procedure, the participants, the setting, the measures or the result, with page numbers from the original paper. Say whether the theory competes with the study's own explanation, agrees for a different reason, or adds something the study left out.
+5. **Where it fits badly.** For stretch theories, call this "Where it stops applying" and be plain about it. For strong theories, give the evidence that went against it in this research area.
+6. **A study to test it.** Numbered, concrete steps and the prediction. For a competing theory, design the study that would separate it from the study's own explanation.
+7. **Try.** A specific situation that this theory explains in its own way.
+
+The layout adds the lens, the fit tag, links to the other theories of the lens and links to the same theory in other cases. Do not repeat these in the text.
 
 ## Lens page template
 

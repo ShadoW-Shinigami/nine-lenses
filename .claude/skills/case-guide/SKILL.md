@@ -30,6 +30,10 @@ Publication is pre-authorised for this project. Do not ask for approval before c
 
 Section P, the philosophy zone, is extra to the outline and is built only when the user asks for philosophical lenses on a case. It reads the study's core concept through Aristotle, Kant, Ayn Rand, pragmatism and existentialism, one page each plus a hub (see the page plan). Sources are the texts in `_private/sources/philosophy/` (README lists editions and the text conversions in `text/`). Run the philosophy research agents in [references/research.md](references/research.md) first, write from their dossiers with locators on every claim, and have the Fable review check each quotation against the text files. Scaffold with `node .claude/skills/case-guide/scripts/new-case.mjs <slug> --philosophy` for a new case, or `--philosophy-only` to add the zone to an existing case.
 
+## Theory deep dives (optional)
+
+Section T, the theory deep dives, is extra to the outline and is built only when the user asks for it. It explains the main theories of each lens one at a time (four to seven per lens, weak fits included and labelled with a fit tag) and then brings each to the study, with a contest page for the theories that compete to explain the main result. Theory ids are shared across cases, so the same theory links to its pages in other cases and appears in the site-wide theory index. Follow the theory zone section of the page plan and the two-phase research in [references/research.md](references/research.md): show the user the candidate theories per lens before writing. Build, review and publish in batches of about three lenses.
+
 ## Standards that do not change between cases
 
 - Sections A to F of the outline are covered, in that order. Section C covers all nine lenses (eight from the outline plus developmental). The outline's decolonial perspective is a full section of the Section D `india` page. Section E has three pages: design, strengths and limitations, and ethics (then and now). Section F covers all seven stakeholders.
