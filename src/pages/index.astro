@@ -15,7 +15,7 @@ const steps = (['A', 'B', 'C', 'D', 'E', 'F', 'G'] as const).map((id) => ({ id, 
     <section class="hero page">
       <div class="hero__text">
         <h1>Read a classic study through nine lenses</h1>
-        <p class="lede">Study guides for <em>Paradigms and Perspectives in Psychology</em> (MSc, level 600). Each guide starts from zero and explains what the researchers did and why. Then it reads the same study through all nine perspectives in your course outline, so you can see how one piece of research looks different from each side.</p>
+        <p class="lede">Study guides for <em>Paradigms and Perspectives in Psychology</em> (MSc, level 600). Each guide starts from zero and explains what the researchers did and why. Then it reads the same study through nine perspectives, so you can see how one piece of research looks different from each side.</p>
         <div class="hero__actions">
           {first && <a class="btn btn--primary" href={url(`cases/${first.id}/`)}>Start with {first.data.title.replace(/^The /, 'the ')}</a>}
           <a class="btn" href={url('lenses/')}>Meet the nine lenses</a>
@@ -41,7 +41,7 @@ const steps = (['A', 'B', 'C', 'D', 'E', 'F', 'G'] as const).map((id) => ({ id, 
           </li>
         ))}
       </ol>
-      <p class="prose muted how__note">Sections C and F go further than the outline asks. The outline says "complete at least three" lenses and "choose two" stakeholders. The guides cover all nine lenses and all seven stakeholders, so you can compare them and choose well. Some guides also have a Philosophy zone, marked with the Greek letter phi, which reads the study's core idea through five philosophical traditions. That zone is extra, not part of the outline.</p>
+      <p class="prose muted how__note">Sections C and F go further than the outline asks. The outline says "complete at least three" lenses and "choose two" stakeholders. The guides cover nine lenses and all seven stakeholders, so you can compare them and choose well. The lenses are eight of the outline's perspectives plus developmental; the outline's decolonial perspective is read in Section D, beside the Indian evidence. Some guides also have a Philosophy zone, marked with the Greek letter phi, which reads the study's core idea through five philosophical traditions. That zone is extra, not part of the outline.</p>
     </section>
 
     <section class="library page" aria-labelledby="lib-title">

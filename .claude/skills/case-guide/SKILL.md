@@ -32,7 +32,7 @@ Section P, the philosophy zone, is extra to the outline and is built only when t
 
 ## Standards that do not change between cases
 
-- Sections A to F of the outline are covered, in that order. Section C covers all nine lenses. Section E has three pages: design, strengths and limitations, and ethics (then and now). Section F covers all seven stakeholders.
+- Sections A to F of the outline are covered, in that order. Section C covers all nine lenses (eight from the outline plus developmental). The outline's decolonial perspective is a full section of the Section D `india` page. Section E has three pages: design, strengths and limitations, and ethics (then and now). Section F covers all seven stakeholders.
 - A reader with no psychology background can follow Section A without outside help.
 - Every number in the guide comes from the original paper or a named later source, never from Hock alone.
 - Statistical detail goes in `<Note>` side notes beside the plain explanation.

@@ -1,13 +1,15 @@
 // Shared course structure. These follow the school's Reflective Learning
-// Journey outline (Sections A to G) and the nine perspectives it lists.
+// Journey outline (Sections A to G). The outline lists nine perspectives; the site
+// uses eight of them as Section C lenses and adds developmental. The ninth, decolonial,
+// is read in Section D, on each case's Global South and Indian reading page.
 
 export type SectionId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'P' | 'X';
 
 export const SECTIONS: Record<SectionId, { title: string; short: string; outline: string }> = {
   A: { title: 'Understanding the study', short: 'The study', outline: 'Citation, the study (summary, participants, method, findings) and its importance.' },
   B: { title: 'Paradigm analysis', short: 'Paradigm', outline: 'The main perspective and the assumptions behind the research.' },
-  C: { title: 'Looking through other lenses', short: 'Other lenses', outline: 'How each of the nine perspectives would read the study.' },
-  D: { title: 'Cultural and decolonial reflection', short: 'Culture and power', outline: 'A Global South and Indian reading, and questions of power and representation.' },
+  C: { title: 'Looking through other lenses', short: 'Other lenses', outline: 'How each of nine perspectives would read the study.' },
+  D: { title: 'Cultural and decolonial reflection', short: 'Culture and power', outline: 'A Global South and Indian reading with the decolonial lens, and questions of power and representation.' },
   E: { title: 'Research design critique', short: 'Design critique', outline: 'The research design, its strengths and its limitations.' },
   F: { title: 'Stakeholder redesign', short: 'Redesign', outline: 'How different people would redesign the study, and why.' },
   G: { title: 'Learning journey reflection', short: 'Your reflection', outline: 'What challenged you, what changed, what questions remain. You write this part.' },
@@ -16,8 +18,8 @@ export const SECTIONS: Record<SectionId, { title: string; short: string; outline
 };
 
 export type LensId =
-  | 'behavioural' | 'cognitive' | 'psychoanalytic' | 'biological' | 'humanistic'
-  | 'social' | 'cultural' | 'critical' | 'decolonial';
+  | 'behavioural' | 'cognitive' | 'psychoanalytic' | 'biological' | 'developmental'
+  | 'humanistic' | 'social' | 'cultural' | 'critical';
 
 export interface Lens {
   id: LensId;
@@ -41,6 +43,9 @@ export const LENSES: Lens[] = [
   { id: 'biological', name: 'Biological', color: '#23784B', tint: '#E2F1E8',
     question: 'What do the brain, hormones and genes contribute?',
     focus: 'Behaviour depends on the body: brain systems, hormones, genes and evolutionary history.' },
+  { id: 'developmental', name: 'Developmental', color: '#0B7675', tint: '#DDF0EF',
+    question: 'How does this change with age, and how did the person get here?',
+    focus: 'People change across the whole lifespan. What a child, a teenager or an older adult does depends on age, growth and experience built up over time.' },
   { id: 'humanistic', name: 'Humanistic', color: '#94500C', tint: '#F8EBDD',
     question: 'How does the person experience this, and what helps them grow?',
     focus: 'People are whole persons with free will and a drive to grow. Their own experience and meaning matter most.' },
@@ -53,9 +58,6 @@ export const LENSES: Lens[] = [
   { id: 'critical', name: 'Critical', color: '#46525F', tint: '#E7EAEE',
     question: 'Whose interests does this knowledge serve?',
     focus: 'Psychology is shaped by power and society. It can hide social problems by treating them as problems inside individuals.' },
-  { id: 'decolonial', name: 'Decolonial', color: '#0B7675', tint: '#DDF0EF',
-    question: 'Whose knowledge counts, and who decided?',
-    focus: 'Mainstream psychology grew from Western, colonial power. Other knowledge systems, including Indian ones, deserve equal standing.' },
 ];
 
 export const lensById = (id: string) => LENSES.find((l) => l.id === id);
@@ -82,6 +84,11 @@ export const LENS_PRIMER: Record<LensId, { people: string; methods: string; watc
     methods: 'Brain imaging, hormone measures, twin and adoption studies, studies of brain injury, animal research.',
     watch: 'It can slide into "biology is destiny" and forget that experience also changes the body.',
   },
+  developmental: {
+    people: 'Jean Piaget, Lev Vygotsky, Urie Bronfenbrenner, Paul Baltes',
+    methods: 'Comparing age groups (cross-sectional studies), following the same people for years (longitudinal studies), observing children in everyday settings.',
+    watch: 'It can treat one path of growth, often that of Western middle-class children, as the normal one, and age as a cause rather than a marker.',
+  },
   humanistic: {
     people: 'Abraham Maslow, Carl Rogers, Rollo May',
     methods: 'Interviews, personal accounts and other qualitative methods that stay close to lived experience.',
@@ -101,11 +108,6 @@ export const LENS_PRIMER: Record<LensId, { people: string; methods: string; watc
     people: 'Ian Parker, Isaac Prilleltensky and Dennis Fox, Ignacio Martín-Baró, feminist psychologists',
     methods: 'Analysis of language and power, history of the discipline, participatory action research.',
     watch: 'It is better at questioning research than at producing new evidence of its own.',
-  },
-  decolonial: {
-    people: 'Frantz Fanon, Durganand Sinha, Ashis Nandy, Sunil Bhatia, Linda Tuhiwai Smith',
-    methods: 'Indigenous and community-led research, local concepts and languages, histories of how psychology spread.',
-    watch: 'It can romanticise "tradition" or treat a whole region as one culture.',
   },
 };
 

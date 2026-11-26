@@ -25,8 +25,8 @@ if (!existsSync(dir) && philosophyOnly) {
   process.exit(1);
 }
 
-const lenses = ['behavioural', 'cognitive', 'psychoanalytic', 'biological', 'humanistic', 'social', 'cultural', 'critical', 'decolonial'];
-const lensNames = ['Behavioural', 'Cognitive', 'Psychoanalytic', 'Biological', 'Humanistic', 'Social', 'Cultural', 'Critical', 'Decolonial'];
+const lenses = ['behavioural', 'cognitive', 'psychoanalytic', 'biological', 'developmental', 'humanistic', 'social', 'cultural', 'critical'];
+const lensNames = ['Behavioural', 'Cognitive', 'Psychoanalytic', 'Biological', 'Developmental', 'Humanistic', 'Social', 'Cultural', 'Critical'];
 const roles = ['participant', 'parent', 'teacher', 'clinician', 'researcher', 'policymaker', 'community-leader'];
 const roleNames = ['Participant', 'Parent', 'Teacher', 'Clinician', 'Researcher', 'Policymaker', 'Community leader'];
 const philosophies = ['aristotle', 'kant', 'rand', 'pragmatism', 'existentialism'];
@@ -49,7 +49,7 @@ const pages = [
   ['paradigm', { title: 'Which perspective, and what it assumes', nav: 'Perspective and assumptions', section: 'B', order: 6 }, todo(['Which perspective does the study mainly represent?', 'What the research assumes'])],
   ['lenses', { title: 'One study, nine lenses', nav: 'The nine lenses', section: 'C', order: 10 }, `<SubpageGrid caseId="${slug}" parent="lenses" />\n\n${todo(['The nine readings side by side', 'How the lenses connect'])}`],
   ...lenses.map((l, i) => [`lenses/${l}`, { title: `The ${l} lens`, nav: lensNames[i], section: 'C', order: 11 + i, lens: l }, todo(lensHeadings)]),
-  ['india', { title: 'Would the findings hold in India?', nav: 'A Global South and Indian reading', section: 'D', order: 20 }, todo(['What assumptions seem Western?', 'What experiences may be missing?', 'Would the findings hold in India?', 'What cultural factors matter?', 'What examples support or challenge the findings?'])],
+  ['india', { title: 'Would the findings hold in India?', nav: 'A Global South and Indian reading', section: 'D', order: 20 }, todo(['What assumptions seem Western?', 'What experiences may be missing?', 'Would the findings hold in India?', 'What cultural factors matter?', 'What examples support or challenge the findings?', 'Reading it through the decolonial lens'])],
   ['power', { title: 'Who speaks, who is studied, who is missing', nav: 'Power and representation', section: 'D', order: 21 }, todo(['Who is speaking?', 'Who is being studied?', 'Whose voices are absent?', "Why this matters for the study's claims"])],
   ['design', { title: 'The research design', nav: 'Research design', section: 'E', order: 30 }, todo(['The design in one sentence', 'What the design can and cannot show'])],
   ['strengths-limitations', { title: 'Strengths and limitations', nav: 'Strengths and limitations', section: 'E', order: 31 }, todo(['Strengths', 'Limitations'])],
