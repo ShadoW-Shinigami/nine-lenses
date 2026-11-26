@@ -58,7 +58,7 @@ for (const f of [...contentFiles, 'src/data/cases.json', 'src/data/course.ts']) 
 // Published cases must not contain scaffold placeholders.
 const cases = JSON.parse(readFileSync('src/data/cases.json', 'utf8'));
 for (const c of cases.filter((x) => x.status === 'ready')) {
-  for (const f of contentFiles.filter((x) => x.split(/[\/]/).includes(c.id))) {
+  for (const f of contentFiles.filter((x) => x.split(/[\\/]/).includes(c.id))) {
     if (/\bTODO\b/.test(readFileSync(f, 'utf8'))) problems.push(`${f}: TODO left in a published case`);
   }
   if (JSON.stringify(c).includes('TODO')) problems.push(`cases.json: TODO left in published case ${c.id}`);
