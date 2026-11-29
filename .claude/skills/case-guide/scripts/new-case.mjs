@@ -41,7 +41,7 @@ const lenses = ['behavioural', 'cognitive', 'psychoanalytic', 'biological', 'dev
 const lensNames = ['Behavioural', 'Cognitive', 'Psychoanalytic', 'Biological', 'Developmental', 'Humanistic', 'Social', 'Cultural', 'Critical'];
 const roles = ['participant', 'parent', 'teacher', 'clinician', 'researcher', 'policymaker', 'community-leader'];
 const roleNames = ['Participant', 'Parent', 'Teacher', 'Clinician', 'Researcher', 'Policymaker', 'Community leader'];
-const philosophies = ['aristotle', 'kant', 'rand', 'pragmatism', 'existentialism'];
+const philosophies = ['aristotle', 'kant', 'rand', 'pragmatism', 'existentialism']; // optional extras (add by hand when asked): hermeneutics (56), phenomenology (57)
 const philosophyNames = ['Aristotle', 'Kant', 'Ayn Rand', 'Pragmatism', 'Existentialism'];
 
 function page(fm, body) { return `---\n${Object.entries(fm).map(([k, v]) => `${k}: ${v}`).join('\n')}\n---\n\n${body.trim()}\n`; }

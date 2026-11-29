@@ -13,7 +13,7 @@ export const SECTIONS: Record<SectionId, { title: string; short: string; outline
   E: { title: 'Research design critique', short: 'Design critique', outline: 'The research design, its strengths and its limitations.' },
   F: { title: 'Stakeholder redesign', short: 'Redesign', outline: 'How different people would redesign the study, and why.' },
   G: { title: 'Learning journey reflection', short: 'Your reflection', outline: 'What challenged you, what changed, what questions remain. You write this part.' },
-  P: { title: 'Philosophy zone', short: 'Philosophy', outline: 'Extra to the outline: the core idea of the study read through five philosophical traditions.' },
+  P: { title: 'Philosophy zone', short: 'Philosophy', outline: 'Extra to the outline: the core idea of the study read through several philosophical traditions.' },
   T: { title: 'Theory deep dives', short: 'Theories', outline: 'Extra to the outline: the main theories of each perspective, explained on their own terms and then brought to the study.' },
   X: { title: 'Study tools', short: 'Tools', outline: 'Practice questions and sources.' },
 };
@@ -127,7 +127,7 @@ export const STAKEHOLDERS: { id: StakeholderId; name: string; cares: string }[] 
 
 // Philosophy zone: an optional extra section, built only when asked for. One colour for the
 // whole zone keeps it visually distinct from the nine course lenses.
-export type PhilosophyId = 'aristotle' | 'kant' | 'rand' | 'pragmatism' | 'existentialism' | 'knowledge' | 'other-voices';
+export type PhilosophyId = 'aristotle' | 'kant' | 'rand' | 'pragmatism' | 'existentialism' | 'hermeneutics' | 'phenomenology' | 'knowledge' | 'other-voices';
 
 export interface Philosophy {
   id: PhilosophyId;
@@ -156,6 +156,13 @@ export const PHILOSOPHIES: Philosophy[] = [
   { id: 'existentialism', name: 'Existentialism', people: 'Kierkegaard, Nietzsche, Sartre, Beauvoir, Camus',
     question: 'What is this person doing with their freedom, and what are they fleeing?',
     focus: 'Existence precedes essence. People make themselves through choices, and often flee that freedom into roles, crowds and self-deception.' },
+  // Two traditions added for the car crash case, where memory, perception and questioning are the core idea.
+  { id: 'hermeneutics', name: 'Hermeneutics', people: 'Hans-Georg Gadamer and Paul Ricoeur, after Schleiermacher, Dilthey and Heidegger',
+    question: 'What did this person understand, and from what standpoint?',
+    focus: 'All understanding is interpretation. We understand from inside a history, a language and a set of expectations, and every question already points towards its answer.' },
+  { id: 'phenomenology', name: 'Phenomenology', people: 'Edmund Husserl, Maurice Merleau-Ponty and Paul Ricoeur, with Gallagher and Zahavi today',
+    question: 'How does this appear to the person living it?',
+    focus: 'Start from experience as it is lived. Describe how things show up to a conscious, embodied person before explaining them with theories.' },
   // Two optional cross-cutting pages: modern debates in the theory of knowledge, and traditions beyond the main five.
   { id: 'knowledge', name: 'Knowledge and belief', people: 'Modern epistemology: Quine, Clifford, Nisbett and Wilson, Mele, Cushman, Popper, Kuhn',
     question: 'Is the new belief justified, and could the person know why it changed?',

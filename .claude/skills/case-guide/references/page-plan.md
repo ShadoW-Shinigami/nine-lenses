@@ -52,6 +52,7 @@ Section `P` is extra to the school outline. Do not build it by default. When the
 |---|---|---|---|
 | 50 | `philosophy` | P | Hub: what the zone is and that it is extra; why philosophy matters to a paradigms course (link to the Section B assumptions); the concept being examined; `<SubpageGrid caseId="<slug>" parent="philosophy" />`; a five-row comparison table; how the traditions connect and disagree; a caution on using philosophy responsibly; one Try. |
 | 51-55 | `philosophy/<id>` | P | Five pages in this order: `aristotle`, `kant`, `rand`, `pragmatism`, `existentialism`. Frontmatter `philosophy: <id>`. |
+| 56-57 | `philosophy/hermeneutics`, `philosophy/phenomenology` | P | Optional, only when asked (first built for the car crash case). Sources: `hermeneutics/` (Gadamer, Ricoeur), `phenomenology/` (Merleau-Ponty) and `bridging/gallagher-zahavi-phenomenological-mind.pdf`; Husserl only at second hand. |
 
 Every claim on these pages rests on the texts in `_private/sources/philosophy/` (see its README for editions) with a locator: Bekker numbers for Aristotle, Akademie volume:page for Kant, section numbers for Nietzsche and Peirce, essay title and page for Rand, printed page for the rest. No quotation from memory. Where a standard passage is not in the supplied texts, say so or leave it out.
 
