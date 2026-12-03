@@ -1,0 +1,63 @@
+---
+// Unit chart: how 75 volunteers became the 21 young men whose data the paper reports.
+// One dot per person. Colour = role. Hollow dots = selected but did not take part.
+const GUARD = '#C8752B';
+const PRISONER = '#2F6FB0';
+const GREY = '#9AA3AB';
+type Dot = { c: string; hollow?: boolean };
+const rep = (n: number, d: Dot) => Array.from({ length: n }, () => d);
+const stages = [
+  {
+    name: 'Answered the newspaper advertisement',
+    n: '75 men',
+    text: 'Each filled in a long background questionnaire and was interviewed by one of two experimenters.',
+    dots: rep(75, { c: GREY }),
+  },
+  {
+    name: 'Selected as the most stable and mature',
+    n: '24 men',
+    text: 'Half were given the guard role and half the prisoner role "on a random basis". Some in each role were kept as stand-bys.',
+    dots: [...rep(12, { c: GUARD }), ...rep(12, { c: PRISONER })],
+  },
+  {
+    name: 'Took part and appear in the data',
+    n: '21 men',
+    text: '11 guards and 10 prisoners. One stand-by guard withdrew before the start, and two stand-by prisoners were never called.',
+    dots: [...rep(11, { c: GUARD }), ...rep(1, { c: GUARD, hollow: true }), ...rep(10, { c: PRISONER }), ...rep(2, { c: PRISONER, hollow: true })],
+  },
+];
+---
+<figure class="chart sel">
+  <p class="chart__title">From 75 volunteers to 21 participants</p>
+  <p class="chart__sub">Each dot is one person.</p>
+  <ul class="chart__legend">
+    <li><span class="swatch" style={`background:${GREY};border-radius:50%`} aria-hidden="true" />Volunteer, not yet selected</li>
+    <li><span class="swatch" style={`background:${GUARD};border-radius:50%`} aria-hidden="true" />Guard role</li>
+    <li><span class="swatch" style={`background:${PRISONER};border-radius:50%`} aria-hidden="true" />Prisoner role</li>
+    <li><span class="swatch sel__hollow" aria-hidden="true" />Selected, but did not take part</li>
+  </ul>
+  <ol class="sel__stages">
+    {stages.map((s) => (
+      <li class="sel__stage">
+        <p class="sel__name">{s.name} <span>{s.n}</span></p>
+        <div class="sel__dots" role="img" aria-label={`${s.n}: ${s.text}`}>
+          {s.dots.map((d) => <span style={d.hollow ? `border:2px solid ${d.c};background:transparent` : `background:${d.c}`} />)}
+        </div>
+        <p class="sel__text">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="chart__foot">Source: Haney, Banks and Zimbardo (1973), p. 73. The paper does not say how many of the 75 completed the questionnaire or were interviewed.</p>
+</figure>
+
+<style>
+  .sel__stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .sel__stage { margin: 0; border-top: 1px solid var(--line-soft); padding-top: 0.7rem; }
+  .sel__stage:first-child { border-top: 0; padding-top: 0; }
+  .sel__name { margin: 0 0 0.45rem; font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+  .sel__name span { font-weight: 400; color: var(--ink-soft); margin-left: 0.3rem; }
+  .sel__dots { display: flex; flex-wrap: wrap; gap: 4px; max-width: 38rem; }
+  .sel__dots span { width: 12px; height: 12px; border-radius: 50%; display: block; box-sizing: border-box; }
+  .sel__text { margin: 0.45rem 0 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.4; }
+  .sel__hollow { border: 2px solid var(--ink-soft); border-radius: 50% !important; box-sizing: border-box; background: transparent; }
+</style>

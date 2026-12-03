@@ -136,5 +136,51 @@
         "value": "Gross, Key Studies in Psychology, chapter 6. Hock's Reading 16, \"Thanks for the memories!\", covers the follow-up study, Loftus (1975)."
       }
     ]
+  },
+  {
+    "id": "stanford-prison",
+    "title": "The Stanford prison study",
+    "question": "If ordinary young men are made guards or prisoners in a mock prison, will the roles change how they behave?",
+    "year": 1973,
+    "authors": "Craig Haney, W. Curtis Banks and Philip G. Zimbardo",
+    "citation": "Haney, C., Banks, W. C., & Zimbardo, P. G. (1973). Interpersonal dynamics in a simulated prison. International Journal of Criminology and Penology, 1, 69-97.",
+    "doi": "",
+    "hock": "Reading 37",
+    "theme": "social",
+    "order": 4,
+    "status": "ready",
+    "image": "images/cases/stanford-prison/yard.webp",
+    "imageAlt": "An illustrated reconstruction of the mock prison: a narrow basement corridor with three barred cell doors. Two young men in smocks, stocking caps and ankle chains are inside the nearest cell, and a guard in khaki with mirrored sunglasses and a night stick stands in the corridor.",
+    "intro": [
+      "In August 1971, in a basement corridor at Stanford University in California, researchers built a small mock prison. They screened 75 male volunteers, kept the 24 judged most stable, and gave half the role of guard and half the role of prisoner, by chance. Real police arrested the prisoners at their homes. The guards wore khaki and mirrored sunglasses; the prisoners wore smocks and were called by numbers.",
+      "The study was planned for two weeks and was stopped after six days. Guards commanded, threatened and insulted, and some invented cruel punishments. Five of the ten prisoners were released early with crying, rage, depression or a stress rash. Personality tests taken beforehand predicted little of this.",
+      "The researchers concluded that the situation, not bad people, produced the cruelty. The study became one of the most famous in psychology and was used to explain real prison abuse. It is also one of the most disputed: recordings released later show that the researchers encouraged the guards to be tough. That makes it an excellent case for practising critical analysis."
+    ],
+    "facts": [
+      {
+        "label": "Authors",
+        "value": "Craig Haney, W. Curtis Banks and Philip G. Zimbardo"
+      },
+      {
+        "label": "Published",
+        "value": "1973, International Journal of Criminology and Penology"
+      },
+      {
+        "label": "Where",
+        "value": "Basement of the psychology building, Stanford University, California, USA, August 1971"
+      },
+      {
+        "label": "Participants",
+        "value": "21 male college students (11 guards, 10 prisoners), aged 17 to 30, chosen from 75 volunteers"
+      },
+      {
+        "label": "Design",
+        "value": "Role-play simulation with random assignment to guard or prisoner; one prison, no comparison condition"
+      },
+      {
+        "label": "In Hock",
+        "value": "Reading 37, \"A prison by any other name...\""
+      }
+    ]
   }
 ]
