@@ -44,7 +44,7 @@ const roleNames = ['Participant', 'Parent', 'Teacher', 'Clinician', 'Researcher'
 const philosophies = ['aristotle', 'kant', 'rand', 'pragmatism', 'existentialism']; // optional extras (add by hand when asked): hermeneutics (56), phenomenology (57)
 const philosophyNames = ['Aristotle', 'Kant', 'Ayn Rand', 'Pragmatism', 'Existentialism'];
 
-function page(fm, body) { return `---\n${Object.entries(fm).map(([k, v]) => `${k}: ${v}`).join('\n')}\n---\n\n${body.trim()}\n`; }
+function page(fm, body) { return `---\n${Object.entries(fm).map(([k, v]) => `${k}: ${typeof v === 'string' && /: |#/.test(v) ? JSON.stringify(v) : v}`).join('\n')}\n---\n\n${body.trim()}\n`; }
 function todo(headings) { return headings.map((h) => `## ${h}\n\nTODO\n`).join('\n'); }
 
 const lensHeadings = ['The lens in brief', 'How this lens reads the study', 'What this lens values in the study', 'What it would question', 'Evidence from this tradition', 'A study this lens would design'];
