@@ -1,0 +1,67 @@
+---
+// The core pattern in Sperry (1968, pp. 725-726, 730, Figure 5): whether a patient can respond
+// depends on which hemisphere received the information and which response system is asked to answer.
+const rows = [
+  {
+    name: 'Information reaches the left hemisphere only',
+    how: 'Picture in the right visual field, or object in the right hand',
+    cells: [
+      { ok: true, text: 'Yes. Named or described normally' },
+      { ok: true, text: 'Yes' },
+      { ok: false, text: 'Usually no. The right hemisphere does not know what to look for' },
+    ],
+  },
+  {
+    name: 'Information reaches the right hemisphere only',
+    how: 'Picture in the left visual field, or object in the left hand',
+    cells: [
+      { ok: false, text: 'No. "Nothing", "a flash of light", or a wild guess' },
+      { ok: false, text: 'No. The left hemisphere does not know what to look for' },
+      { ok: true, text: 'Yes, "as a rule", even after several minutes' },
+    ],
+  },
+];
+const cols = ['Say what it was', 'Find it with the right hand', 'Find it with the left hand'];
+---
+<figure class="rgrid" aria-labelledby="rgrid-title">
+  <p class="chart__title" id="rgrid-title">The pattern behind most of the results</p>
+  <p class="chart__sub">What a split-brain patient could do, depending on where the information went in and how they were asked to answer. Summarised from Sperry (1968, pp. 725-726 and 730, Figure 5). These are typical results, not counts. Some cells combine two kinds of test, and the short reasons in them are this guide's summary.</p>
+  <table class="rgrid__table">
+    <thead>
+      <tr><th scope="col">Where the information went</th>{cols.map((c) => <th scope="col">{c}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row"><span class="rgrid__name">{r.name}</span><span class="rgrid__how">{r.how}</span></th>
+          {r.cells.map((c, i) => (
+            <td data-label={cols[i]} class={c.ok ? 'is-yes' : 'is-no'}>{c.text}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="rgrid__note">The same information can show up in one kind of answer and not in another. Speech reports only what the left hemisphere received, and each hand works best for the hemisphere that controls it.</p>
+</figure>
+
+<style>
+  .rgrid { margin: 2rem 0; padding: 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .rgrid__table { width: 100%; border-collapse: separate; border-spacing: 6px; font-size: 0.92rem; line-height: 1.4; margin: 0.4rem 0 0; }
+  .rgrid__table th[scope='col'] { text-align: left; font-weight: 700; color: var(--petrol-deep); padding: 0.3rem 0.5rem; vertical-align: bottom; }
+  .rgrid__table th[scope='row'] { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem; background: var(--petrol-tint); border-radius: var(--radius-s); width: 28%; }
+  .rgrid__name { display: block; font-weight: 700; }
+  .rgrid__how { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.2rem; }
+  .rgrid__table td { vertical-align: top; padding: 0.55rem 0.6rem; border-radius: var(--radius-s); border-left: 5px solid; }
+  .rgrid__table td.is-yes { background: #E4EFE9; border-left-color: #3E7A5E; }
+  .rgrid__table td.is-no { background: #EEEEEE; border-left-color: #8A8F96; }
+  .rgrid__note { margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.45; }
+  @media (max-width: 700px) {
+    .rgrid__table, .rgrid__table tbody, .rgrid__table tr, .rgrid__table th, .rgrid__table td { display: block; width: auto; }
+    .rgrid__table thead { display: none; }
+    .rgrid__table { border-spacing: 0; }
+    .rgrid__table tr { margin: 0 0 0.9rem; }
+    .rgrid__table th[scope='row'] { margin-bottom: 0.35rem; width: auto; }
+    .rgrid__table td { margin: 0 0 0.35rem; }
+    .rgrid__table td::before { content: attr(data-label); display: block; font-weight: 700; font-size: 0.8rem; color: var(--ink-soft); }
+  }
+</style>

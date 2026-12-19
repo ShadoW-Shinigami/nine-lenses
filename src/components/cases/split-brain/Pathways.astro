@@ -1,0 +1,76 @@
+---
+// How each half of the visual field, and each hand, reaches the opposite hemisphere,
+// and what cutting the corpus callosum changes. Top-down view, person facing up the page.
+const blue = '#2F6FB0';
+const orange = '#C8752B';
+---
+<figure class="paths" aria-labelledby="paths-title paths-sub">
+  <p class="chart__title" id="paths-title">Why the two halves of the brain see different things</p>
+  <p class="chart__sub" id="paths-sub">Seen from above, with the person facing the top of the page and staring at the dot. Everything to the left of the dot goes to the right hemisphere, and everything to the right of the dot goes to the left hemisphere, whichever eye it enters. Speech is shown on the left side, as in most people.</p>
+  <svg viewBox="0 0 560 650" role="img" aria-label="Diagram: the left visual field and the left hand connect to the right hemisphere; the right visual field and the right hand connect to the left hemisphere. The corpus callosum between the hemispheres is shown cut.">
+    <!-- visual fields -->
+    <path d="M280 44 L8 44 L8 150 L280 74 Z" fill={blue} opacity="0.16" />
+    <path d="M280 44 L552 44 L552 150 L280 74 Z" fill={orange} opacity="0.18" />
+    <circle cx="280" cy="56" r="8" fill="#15263B" />
+    <text x="18" y="84" class="lab" style={`fill:${blue}`}>Left visual field</text>
+    <text x="542" y="84" class="lab" text-anchor="end" style={`fill:${orange}`}>Right visual field</text>
+    <text x="280" y="30" class="small" text-anchor="middle">fixation dot</text>
+    <!-- each field reaches both eyes -->
+    <line x1="96" y1="112" x2="207" y2="170" stroke={blue} stroke-width="2.5" opacity="0.75" />
+    <line x1="96" y1="112" x2="337" y2="170" stroke={blue} stroke-width="2.5" opacity="0.75" />
+    <line x1="464" y1="112" x2="353" y2="170" stroke={orange} stroke-width="2.5" opacity="0.75" />
+    <line x1="464" y1="112" x2="223" y2="170" stroke={orange} stroke-width="2.5" opacity="0.75" />
+
+    <!-- eyes -->
+    <ellipse cx="215" cy="190" rx="34" ry="24" class="eye" />
+    <ellipse cx="345" cy="190" rx="34" ry="24" class="eye" />
+    <circle cx="215" cy="190" r="9" fill="#15263B" />
+    <circle cx="345" cy="190" r="9" fill="#15263B" />
+
+    <!-- pathways: left field (blue) to right hemisphere, right field (orange) to left hemisphere -->
+    <path d="M227 212 C 262 252, 330 310, 400 398" stroke={blue} stroke-width="8" fill="none" stroke-linecap="round" />
+    <path d="M357 212 C 375 262, 398 330, 412 398" stroke={blue} stroke-width="8" fill="none" stroke-linecap="round" />
+    <path d="M333 212 C 298 252, 230 310, 160 398" stroke={orange} stroke-width="8" fill="none" stroke-linecap="round" />
+    <path d="M203 212 C 185 262, 162 330, 148 398" stroke={orange} stroke-width="8" fill="none" stroke-linecap="round" />
+    <line x1="424" y1="262" x2="292" y2="262" stroke="#4A5A6E" stroke-width="1.5" />
+    <circle cx="284" cy="262" r="4" fill="#4A5A6E" />
+    <text x="430" y="244" class="small">optic chiasm:</text>
+    <text x="430" y="268" class="small">half the fibres</text>
+    <text x="430" y="292" class="small">cross here</text>
+
+    <!-- hemispheres -->
+    <rect x="8" y="390" width="264" height="214" rx="56" class="hemi" />
+    <rect x="288" y="390" width="264" height="214" rx="56" class="hemi" />
+    <text x="140" y="434" class="lab" text-anchor="middle">Left hemisphere</text>
+    <text x="420" y="434" class="lab" text-anchor="middle">Right hemisphere</text>
+    <text x="140" y="474" class="body" text-anchor="middle">sees the right field</text>
+    <text x="140" y="504" class="body" text-anchor="middle">feels the right hand</text>
+    <text x="140" y="534" class="body" text-anchor="middle">moves the right hand</text>
+    <text x="140" y="574" class="body strong" text-anchor="middle">controls speech</text>
+    <text x="420" y="474" class="body" text-anchor="middle">sees the left field</text>
+    <text x="420" y="504" class="body" text-anchor="middle">feels the left hand</text>
+    <text x="420" y="534" class="body" text-anchor="middle">moves the left hand</text>
+    <text x="420" y="574" class="body strong" text-anchor="middle">little or no speech</text>
+
+    <!-- corpus callosum, cut -->
+    <rect x="258" y="462" width="18" height="74" rx="6" class="cc" />
+    <rect x="284" y="462" width="18" height="74" rx="6" class="cc" />
+    <line x1="280" y1="448" x2="280" y2="552" stroke="#B3261E" stroke-width="3" stroke-dasharray="7 6" />
+    <line x1="280" y1="556" x2="280" y2="618" stroke="#4A5A6E" stroke-width="1.5" />
+    <text x="280" y="642" class="small" text-anchor="middle">corpus callosum, cut in the operation</text>
+  </svg>
+  <p class="paths__note">In an intact brain the corpus callosum passes information across in a fraction of a second, so both halves soon share everything. After the cut, a picture flashed briefly to one side stays in one hemisphere.</p>
+</figure>
+
+<style>
+  .paths { margin: 2rem 0; padding: 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .paths svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0.5rem auto 0; }
+  .paths .lab { font: 700 25px var(--font-body); fill: var(--ink); }
+  .paths .small { font: 21px var(--font-body); fill: var(--ink-soft); }
+  .paths .body { font: 23px var(--font-body); fill: var(--ink); }
+  .paths .strong { font-weight: 700; fill: var(--petrol-deep); }
+  .paths .eye { fill: #fff; stroke: #15263B; stroke-width: 2.5; }
+  .paths .hemi { fill: var(--petrol-tint); stroke: var(--petrol); stroke-width: 2; }
+  .paths .cc { fill: var(--gold); opacity: 0.8; }
+  .paths__note { margin: 0.8rem 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); }
+</style>

@@ -182,5 +182,51 @@
         "value": "Reading 37, \"A prison by any other name...\""
       }
     ]
+  },
+  {
+    "id": "split-brain",
+    "title": "Sperry's split-brain experiments",
+    "question": "If the bridge between the two halves of the brain is cut, does a person end up with two separate minds?",
+    "year": 1968,
+    "authors": "Roger W. Sperry, with Michael S. Gazzaniga and Joseph E. Bogen",
+    "citation": "Sperry, R. W. (1968). Hemisphere deconnection and unity in conscious awareness. American Psychologist, 23(10), 723-733.",
+    "doi": "10.1037/h0026839",
+    "hock": "Reading 1 (Gazzaniga, 1967)",
+    "theme": "biological",
+    "order": 5,
+    "status": "ready",
+    "image": "images/cases/split-brain/apparatus.webp",
+    "imageAlt": "An illustrated reconstruction of the testing setup: a man with one eye covered stares at a dot on a tall translucent screen while a picture of a key glows to the left of the dot. His left hand reaches out of sight under a curtain. Behind the screen a young researcher sits beside a slide projector with a notebook.",
+    "intro": [
+      "In the early 1960s, surgeons in Los Angeles treated a small number of people with very severe epilepsy by cutting the corpus callosum, the thick band of fibres that joins the two halves of the brain. Afterwards the patients seemed almost unchanged. Roger Sperry's team at Caltech then tested them with a simple setup: a picture flashed for a tenth of a second to one side of a dot, and hands working out of sight under a screen.",
+      "When a picture reached only the right hemisphere, the patients said they had seen nothing. Yet their left hand, controlled by the right hemisphere, picked out the very object they had just denied seeing. Each hemisphere seemed to have its own perceptions, memories and intentions, cut off from the other. Sperry argued that each half of the brain carried its own stream of consciousness.",
+      "The work earned Sperry a share of the 1981 Nobel Prize, gave rise to the popular myth of \"left-brained\" and \"right-brained\" people, and opened a debate about the unity of the mind that is still not settled. It is a good case for critical analysis: it rests on a handful of unusual patients, its main paper has no statistics, and every perspective in your course reads its claims about mind and brain differently."
+    ],
+    "facts": [
+      {
+        "label": "Authors",
+        "value": "Roger W. Sperry, with Michael S. Gazzaniga and Joseph E. Bogen; surgery by Philip J. Vogel and Bogen"
+      },
+      {
+        "label": "Published",
+        "value": "1968, American Psychologist (first reports from 1962)"
+      },
+      {
+        "label": "Where",
+        "value": "California Institute of Technology and White Memorial Medical Center, Los Angeles, USA"
+      },
+      {
+        "label": "Participants",
+        "value": "About 11 people with severe epilepsy operated on by late 1967 (the three whose ages are given were 14, in her 30s and 48); the number tested is not stated"
+      },
+      {
+        "label": "Design",
+        "value": "Repeated testing of single patients after a clinical operation (a natural experiment), comparing the left and right hemispheres within each person"
+      },
+      {
+        "label": "In Hock",
+        "value": "Reading 1, \"One brain or two?\" (based on Gazzaniga, 1967)"
+      }
+    ]
   }
 ]
